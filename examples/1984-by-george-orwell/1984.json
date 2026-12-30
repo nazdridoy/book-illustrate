@@ -1,0 +1,1203 @@
+{
+  "book_dir": "1984",
+  "images_dir": "1984/images",
+  "style_profile": "cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures",
+  "negative_prompt": "blurry, low quality, deformed hands, extra fingers, distorted face, watermark, text, logo, neon cyberpunk, oversaturated, cartoon",
+  "defaults": {
+    "width": 768,
+    "height": 480,
+    "steps": 8,
+    "cfg_scale": 1.0,
+    "seed": -1
+  },
+  "characters": {
+    "winston": "39-year-old ordinary thin tired man, fair skin, short neat brown hair, pale weary eyes, worn blue worker overalls",
+    "julia": "mid 20s, slender athletic build, bold dark eyes, thick dark hair, confident defiant bearing, dark overalls with narrow crimson sash",
+    "obrien": "late 40s, large burly build, thick neck, coarse heavy face, spectacles, quiet intelligent imposing presence, dark black Inner Party overalls",
+    "charrington": "early 60s, frail stooping antique-shopkeeper, faded white hair, spectacles, velvet jacket, gentle quiet demeanor",
+    "syme": "mid 30s, small thin intellectual, dark hair, large protruding eyes, intense animated smile, worn blue overalls",
+    "parsons": "late 30s, stout sweaty cheerful bureaucrat, fair hair, boyish face, slightly rumpled blue overalls"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Part I, Chapter 1",
+      "source_file": "05-chapter-1.md",
+      "images": [
+        {
+          "id": "ch01_01",
+          "file": "ch01_01.png",
+          "beat": "Victory Mansions hallway with looming watching poster",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 1",
+            "line_hint": 9
+          },
+          "prompt": "Grimy crumbling 1940s-style London apartment stairwell smelling of boiled cabbage aesthetic, towering faded wordless propaganda poster with no text showing only a stark stern mustachioed man's face with piercing eyes watching from the peeling plaster wall, ordinary thin tired 39-year-old man with short neat brown hair in worn blue overalls climbing slowly past, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch01_02",
+          "file": "ch01_02.png",
+          "beat": "Ministry of Truth pyramid towering over bombed rooftops",
+          "characters": [],
+          "marker": {
+            "placement": "after",
+            "anchor": "The Ministry of Love was the really frightening one. There were no windows in",
+            "line_hint": 31
+          },
+          "prompt": "Monumental gleaming white concrete pyramidal skyscraper rising three hundred meters above soot-stained crumbling brick London slums under a bleak leaden grey sky, swirling grit and faint helicopter silhouette patrolling high between brutalist towers, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch01_03",
+          "file": "ch01_03.png",
+          "beat": "Writing secretly in the cream-paged diary in the alcove",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "He sat back. A sense of complete helplessness had descended upon him. To begin",
+            "line_hint": 45
+          },
+          "prompt": "Dim corner alcove of a cramped dilapidated apartment out of sight of a wall-mounted metallic glass telescreen, ordinary thin tired 39-year-old man with short neat brown hair hunched nervously over an open antique cream-paged notebook gripping a steel dip pen under weak tungsten light, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch01_04",
+          "file": "ch01_04.png",
+          "beat": "Two Minutes Hate crowd chanting before the giant screen",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "At this moment the entire group of people broke into a deep, slow, rhythmical",
+            "line_hint": 83
+          },
+          "prompt": "Crowded bleak brutalist assembly hall packed with workers in identical blue overalls standing rigidly and pointing with raised fists toward a colossal glowing monochrome telescreen showing a harsh mustachioed silhouette, harsh overhead glare and electric hysteria, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "title": "Part I, Chapter 2",
+      "source_file": "06-chapter-2.md",
+      "images": [
+        {
+          "id": "ch02_01",
+          "file": "ch02_01.png",
+          "beat": "Fixing the neighbor's clogged kitchen sink",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 2",
+            "line_hint": 9
+          },
+          "prompt": "Cramped gloomy working-class apartment kitchen, ordinary thin tired 39-year-old man with short neat brown hair in worn blue overalls kneeling beside a chipped porcelain sink holding a rusted wrench while pipe water drips across linoleum, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch02_02",
+          "file": "ch02_02.png",
+          "beat": "Young fanatic boy pointing an accusing toy pistol",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'You're a traitor!' yelled the boy. 'You're a thought-criminal! You're a Eurasian spy! I'll",
+            "line_hint": 41
+          },
+          "prompt": "Cluttered drab apartment living room with faded posters, fierce nine-year-old boy in dark shorts and blue-red sash jumping on a worn chair pointing a wooden toy pistol aggressively toward a ordinary thin tired 39-year-old man, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch02_03",
+          "file": "ch02_03.png",
+          "beat": "Standing by the grimy apartment window at dusk",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'Oceania, 'tis for thee' gave way to lighter music. Winston walked over to the",
+            "line_hint": 75
+          },
+          "prompt": "Rear view of a ordinary thin tired 39-year-old man with short neat brown hair in worn blue overalls standing silently with his back to a glowing wall telescreen looking through a streaked window at endless grey soot-blackened rooftops, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "title": "Part I, Chapter 3",
+      "source_file": "07-chapter-3.md",
+      "images": [
+        {
+          "id": "ch03_01",
+          "file": "ch03_01.png",
+          "beat": "Waking from a dream of the Golden Country",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 3",
+            "line_hint": 9
+          },
+          "prompt": "Soft misty sunlit English pasture seen in nostalgic hazy sepia light, rolling green meadow lined with elms and a quiet shallow stream beneath bright morning clouds, haunting peaceful dreamscape contrasting bleak reality, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch03_02",
+          "file": "ch03_02.png",
+          "beat": "Morning Physical Jerks before the barking wall screen",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "Winston sprang to attention in front of the telescreen, upon which the image of",
+            "line_hint": 27
+          },
+          "prompt": "Stark cramped apartment living room in pale chilly morning light, ordinary thin tired 39-year-old man with short neat brown hair bending stiffly trying to touch his toes in front of a harsh rectangular glass telescreen embedded in the peeling wall, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch03_03",
+          "file": "ch03_03.png",
+          "beat": "Lonely figure lying awake remembering erased alliances",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "The Party said that Oceania had never been in alliance with Eurasia. He, Winston",
+            "line_hint": 45
+          },
+          "prompt": "Quiet shadowed narrow iron bed before dawn, ordinary thin tired 39-year-old man staring straight up at peeling grey plaster ceiling in cold slate moonlight, deep psychological isolation, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "title": "Part I, Chapter 4",
+      "source_file": "08-chapter-4.md",
+      "images": [
+        {
+          "id": "ch04_01",
+          "file": "ch04_01.png",
+          "beat": "Records Department cubicle with pneumatic tubes and speakwrite",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 4",
+            "line_hint": 9
+          },
+          "prompt": "Long endless row of drab grey steel office cubicles inside a massive windowless brutalist hall, ordinary thin tired 39-year-old man with short neat brown hair sitting between gleaming brass pneumatic tubes and a funnel-shaped dictation speakwrite machine, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch04_02",
+          "file": "ch04_02.png",
+          "beat": "Dropping folded paper slips into the glowing memory hole",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "As soon as Winston had dealt with each of the messages, he clipped his",
+            "line_hint": 29
+          },
+          "prompt": "Close-up editorial shot beside a dull grey office wall slit, thin ink-stained hand with ink-stained fingers dropping a rolled strip of yellowing newsprint into a narrow dark metallic memory-hole slot beside pneumatic tubes, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch04_03",
+          "file": "ch04_03.png",
+          "beat": "Focused worker rewriting history under stark desk lamp",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "Winston read through the offending article. Big Brother's Order for the Day, it seemed,",
+            "line_hint": 51
+          },
+          "prompt": "Tight moody shot inside a narrow Records Department cubicle, ordinary thin tired 39-year-old man peering over stacks of rolled yellowed newspapers lit by a harsh downward green-shaded desk lamp, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "title": "Part I, Chapter 5",
+      "source_file": "09-chapter-5.md",
+      "images": [
+        {
+          "id": "ch05_01",
+          "file": "ch05_01.png",
+          "beat": "Crowded underground concrete canteen queue at lunch",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 5",
+            "line_hint": 9
+          },
+          "prompt": "Deep subterranean brutalist cafeteria with low concrete ceilings, long steel tables, haze of steam, endless queue of pale tired workers in identical grey-blue overalls carrying battered tin trays, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch05_02",
+          "file": "ch05_02.png",
+          "beat": "Intense philologist talking enthusiastically over tin mugs",
+          "characters": [
+            "winston",
+            "syme"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "A sort of vapid eagerness flitted across Winston's face at the mention of Big",
+            "line_hint": 57
+          },
+          "prompt": "Noisy dimly lit underground canteen table, small thin intellectual in his mid 30s with dark hair and protruding eyes leaning forward gesturing animatedly beside tin mugs of muddy stew while a ordinary thin 39-year-old man listens cautiously, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch05_03",
+          "file": "ch05_03.png",
+          "beat": "Heavy burly Inner Party member glancing briefly across the hall",
+          "characters": [
+            "obrien",
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'Look at him working away in the lunch hour,' said Parsons, nudging Winston. 'Keenness,",
+            "line_hint": 85
+          },
+          "prompt": "Across a smoky drab subterranean canteen, towering burly man in his late 40s wearing crisp black overalls and spectacles pausing subtly to lock calm intelligent eyes with a frail man in blue overalls, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch05_04",
+          "file": "ch05_04.png",
+          "beat": "Sweaty cheerful bureaucrat mimicking a rifle shot",
+          "characters": [
+            "parsons",
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'Ah, that I couldn't say, of course. But I wouldn't be altogether surprised if----'",
+            "line_hint": 105
+          },
+          "prompt": "Dim crowded cafeteria bench, stout slightly sweaty man in his late 30s in rumpled blue overalls beaming proudly over a dull metal cup while making a playful rifle-aiming gesture, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "title": "Part I, Chapter 6",
+      "source_file": "10-chapter-6.md",
+      "images": [
+        {
+          "id": "ch06_01",
+          "file": "ch06_01.png",
+          "beat": "Solitary figure writing carefully inside a dim apartment",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 6",
+            "line_hint": 9
+          },
+          "prompt": "Narrow hunched silhouette in a shadowy cold London apartment corner, ordinary thin tired 39-year-old man writing slowly across cream diary pages illuminated by one weak tungsten bulb, deep ominous shadows, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch06_02",
+          "file": "ch06_02.png",
+          "beat": "Rain-slicked backstreet alley lit by faint gaslight",
+          "characters": [],
+          "marker": {
+            "placement": "after",
+            "anchor": "But the rest of the story had got to be written down. He wrote:",
+            "line_hint": 41
+          },
+          "prompt": "Empty fog-choked cobblestone alleyway behind crumbling Victorian London tenements at night, damp brick walls glistening under a single distant flickering streetlamp, quiet bleak dread, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "title": "Part I, Chapter 7",
+      "source_file": "11-chapter-7.md",
+      "images": [
+        {
+          "id": "ch07_01",
+          "file": "ch07_01.png",
+          "beat": "Bustling crowded prole street market in grey daylight",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 7",
+            "line_hint": 9
+          },
+          "prompt": "Sprawling drab outdoor London working-class street market filled with tattered stalls, crowds in faded wool coats, chipped enamel wares, weathered brick tenements under flat overcast sky, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch07_02",
+          "file": "ch07_02.png",
+          "beat": "Torn yellowing newspaper scrap glowing on a dark desk",
+          "characters": [],
+          "marker": {
+            "placement": "after",
+            "anchor": "Everything faded into mist. The past was erased, the erasure was forgotten, the lie",
+            "line_hint": 33
+          },
+          "prompt": "Moody macro still-life on a scarred dark wooden office desk, single crisp yellowing torn newspaper clipping resting under weak directional desk lamp light beside a dusty magnifying lens, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch07_03",
+          "file": "ch07_03.png",
+          "beat": "Empty dark courtyard shadowed by towering concrete walls",
+          "characters": [],
+          "marker": {
+            "placement": "after",
+            "anchor": "Of course, this was not in itself a discovery. Even at that time Winston",
+            "line_hint": 54
+          },
+          "prompt": "Desolate soot-stained urban courtyard squeezed between looming windowless brutalist concrete facades, solitary faint puddles reflecting pale grey overcast sky, oppressive isolation, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "title": "Part I, Chapter 8",
+      "source_file": "12-chapter-8.md",
+      "images": [
+        {
+          "id": "ch08_01",
+          "file": "ch08_01.png",
+          "beat": "Entering the dusty narrow antique shop off a back street",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 8",
+            "line_hint": 9
+          },
+          "prompt": "Dim cluttered London junk shop doorway with faded glass window, ordinary thin tired 39-year-old man in worn blue overalls stepping tentatively beneath a brass shop bell into warm dusty shadows, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch08_02",
+          "file": "ch08_02.png",
+          "beat": "Old shopkeeper speaking softly beside a dusty beer mug",
+          "characters": [
+            "winston",
+            "charrington"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'You are very much older than I am,' said Winston. 'You must have been",
+            "line_hint": 87
+          },
+          "prompt": "Warm dim corner of a drab working-class pub, frail stooping white-haired man in a faded dark velvet jacket seated across a scarred wooden table from a gaunt weary man in blue overalls holding thick pint glasses, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch08_03",
+          "file": "ch08_03.png",
+          "beat": "Holding the smooth heavy coral glass paperweight",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'What is it?' said Winston, fascinated.",
+            "line_hint": 141
+          },
+          "prompt": "Luminous macro close-up inside a dusty antique shop, thin weathered hands cradling a mesmerizing smooth domed crystal paperweight containing a tiny delicate rosy branch of pink coral suspended inside pale rainwater-tinted glass, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch08_04",
+          "file": "ch08_04.png",
+          "beat": "Cozy quiet upstairs room above the antique shop",
+          "characters": [
+            "winston",
+            "charrington"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'Now, if you happen to be interested in old prints at all----' he began",
+            "line_hint": 165
+          },
+          "prompt": "Dusty nostalgic upstairs bedroom above an old London shop lit by soft afternoon window light, mahogany bedstead, ticking pendulum clock, old copperplate engraving framed on faded rose wallpaper, blessedly silent without any wall screen, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "title": "Part II, Chapter 1",
+      "source_file": "14-chapter-1.md",
+      "images": [
+        {
+          "id": "ch09_01",
+          "file": "ch09_01.png",
+          "beat": "Dark-haired woman slipping past in the crowded corridor",
+          "characters": [
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 1",
+            "line_hint": 9
+          },
+          "prompt": "Dim crowded brutalist ministry hallway, slender athletic young woman in her mid 20s with thick dark hair wearing dark overalls, narrow crimson sash, and a white cloth sling on her arm stumbling carefully beside a startled ordinary thin 39-year-old man, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch09_02",
+          "file": "ch09_02.png",
+          "beat": "Unfolding a tiny folded scrap of paper inside the cubicle",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "For the rest of the morning it was very difficult to work. What was",
+            "line_hint": 47
+          },
+          "prompt": "Tense close-up inside a narrow steel office cubicle, ink-stained trembling fingers carefully unfolding a tiny creased square of white paper concealed beside a yellowed newspaper under a stark desk lamp, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch09_03",
+          "file": "ch09_03.png",
+          "beat": "Quiet meeting amid the cheering Victory Square crowd",
+          "characters": [
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "Winston was in Victory Square before the appointed time. He wandered round the base",
+            "line_hint": 87
+          },
+          "prompt": "Colossal grey stone square packed with spectators beneath a towering fluted victory monument and fluttering red banners, ordinary thin 39-year-old man in blue overalls subtly drawing near a dark-haired young woman with a crimson sash in the bustling crowd, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "title": "Part II, Chapter 2",
+      "source_file": "15-chapter-2.md",
+      "images": [
+        {
+          "id": "ch10_01",
+          "file": "ch10_01.png",
+          "beat": "Stepping along a quiet muddy woodland footpath",
+          "characters": [
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 2",
+            "line_hint": 9
+          },
+          "prompt": "Lush quiet English countryside lane lined with budding hazel bushes and tall bluebells under dappled spring sunlight, slender dark-haired woman walking ahead along a mossy track away from grey distant rooftops, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch10_02",
+          "file": "ch10_02.png",
+          "beat": "Face-to-face clearing beneath dappled green leaves",
+          "characters": [
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'I hated the sight of you,' he said. 'I wanted to rape you and",
+            "line_hint": 53
+          },
+          "prompt": "Secluded sunlit English woodland clearing surrounded by dense green undergrowth and scattered pale bluebells, ordinary thin 39-year-old man with short neat brown hair wearing long-sleeved faded blue worker overalls over a grey shirt gazing earnestly across at a slender defiant young woman in her mid 20s with thick dark hair, dark overalls, and a narrow crimson sash, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch10_03",
+          "file": "ch10_03.png",
+          "beat": "Gentle afternoon sunlight across soft woodland grass",
+          "characters": [
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "Winston put his lips against her ear. 'NOW,' he whispered.",
+            "line_hint": 97
+          },
+          "prompt": "Quiet peaceful English meadow framed by tall ancient oak branches and drifting dandelion seeds in warm golden afternoon light, distant hedgerows softening into nostalgic hazy depth, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "title": "Part II, Chapter 3",
+      "source_file": "16-chapter-3.md",
+      "images": [
+        {
+          "id": "ch11_01",
+          "file": "ch11_01.png",
+          "beat": "Watching distant rolling hills from the green hideout",
+          "characters": [
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 3",
+            "line_hint": 9
+          },
+          "prompt": "Elevated sunlit hilltop clearing looking out over quiet green fields and dark woodland patches under scattered silver clouds, slender dark-haired woman resting calmly beside a ordinary thin 39-year-old man in faded overalls, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch11_02",
+          "file": "ch11_02.png",
+          "beat": "Quiet honest conversation beneath the belfry ruined arch",
+          "characters": [
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'What was she like, your wife?' said Julia.",
+            "line_hint": 43
+          },
+          "prompt": "Weathered mossy stone ruins of an abandoned old village church belfry standing quietly amidst overgrown summer grass, muted sunlit breeze rustling wild meadow flowers, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch11_03",
+          "file": "ch11_03.png",
+          "beat": "Parting silently down a narrow country railway path",
+          "characters": [
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'Are you sorry you didn't?'",
+            "line_hint": 77
+          },
+          "prompt": "Long straight gravel footpath cutting across quiet dusk fields toward distant foggy London suburbs, two separated silhouettes walking quietly in opposite directions at twilight, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "title": "Part II, Chapter 4",
+      "source_file": "17-chapter-4.md",
+      "images": [
+        {
+          "id": "ch12_01",
+          "file": "ch12_01.png",
+          "beat": "Unlocking the peaceful upstairs sanctuary above the shop",
+          "characters": [
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 4",
+            "line_hint": 9
+          },
+          "prompt": "Warm golden afternoon light pouring through a tall sash window onto a quiet attic bedroom above an antique shop, weathered mahogany bed, old rose wallpaper, ticking mantel clock, peaceful refuge from the grey world outside, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch12_02",
+          "file": "ch12_02.png",
+          "beat": "Real coffee, white bread, and sugar spread on the table",
+          "characters": [
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'How did you manage to get hold of all these things?'",
+            "line_hint": 56
+          },
+          "prompt": "Warm still-life on a rustic wooden table in afternoon sunbeams, steaming ceramic pot of rich dark coffee, crisp white bread, small pot of golden jam, and tiny tin of sugar beside a glistening coral paperweight, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch12_03",
+          "file": "ch12_03.png",
+          "beat": "Startled moment beside the framed glass engraving",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'DON'T GO ON!' said Winston, with his eyes tightly shut.",
+            "line_hint": 105
+          },
+          "prompt": "Dimly lit nostalgic attic room corner, ordinary thin tired 39-year-old man staring sharply across the room toward an antique framed copperplate engraving hanging on faded wallpaper, sudden tense stillness in golden dust motes, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 13,
+      "title": "Part II, Chapter 5",
+      "source_file": "18-chapter-5.md",
+      "images": [
+        {
+          "id": "ch13_01",
+          "file": "ch13_01.png",
+          "beat": "Quiet whispered plans under pale dusk lamplight",
+          "characters": [
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 5",
+            "line_hint": 9
+          },
+          "prompt": "Warm shadowed upstairs bedroom above the antique shop at dusk, slender dark-haired woman and ordinary thin tired 39-year-old man seated closely beside a glowing paraffin oil lamp speaking in hushed conspiratorial stillness, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch13_02",
+          "file": "ch13_02.png",
+          "beat": "Streets bedecked with flags before Hate Week",
+          "characters": [],
+          "marker": {
+            "placement": "after",
+            "anchor": "Sometimes, too, they talked of engaging in active rebellion against the Party, but with",
+            "line_hint": 25
+          },
+          "prompt": "Drab crumbling London street canyon suddenly draped vertically in hundreds of stark crimson propaganda banners fluttering violently under moody turbulent grey storm clouds, crowded distant silhouettes, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch13_03",
+          "file": "ch13_03.png",
+          "beat": "Looking down at a small empty brass key in palm",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'It was no good, because I threw it away a few minutes later. But",
+            "line_hint": 41
+          },
+          "prompt": "Moody close-up inside a quiet dim room, weathered palm holding a small worn antique brass door key illuminated softly by warm amber lamplight against dark wood shadows, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 14,
+      "title": "Part II, Chapter 6",
+      "source_file": "19-chapter-6.md",
+      "images": [
+        {
+          "id": "ch14_01",
+          "file": "ch14_01.png",
+          "beat": "Passing an Inner Party figure in a gleaming white corridor",
+          "characters": [
+            "winston",
+            "obrien"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 6",
+            "line_hint": 9
+          },
+          "prompt": "Stark gleaming white corridor inside a brutalist ministry, towering burly broad-shouldered man in his late 40s with short hair, spectacles, and crisp black overalls pausing calmly beside an ordinary thin 39-year-old male worker with short brown hair wearing blue overalls over a grey shirt, tense electric eye contact between the two men, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch14_02",
+          "file": "ch14_02.png",
+          "beat": "Scribbling an address quietly onto a slip of paper",
+          "characters": [
+            "obrien",
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'But you write it very elegantly,' said O'Brien. 'That is not only my own",
+            "line_hint": 21
+          },
+          "prompt": "Tight atmospheric close-up under cool recessed hallway lighting, imposing thick-necked hand sliding a small neatly folded cream address card subtly into a worn blue overalls pocket, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 15,
+      "title": "Part II, Chapter 7",
+      "source_file": "20-chapter-7.md",
+      "images": [
+        {
+          "id": "ch15_01",
+          "file": "ch15_01.png",
+          "beat": "Quiet dawn waking inside the attic sanctuary",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 7",
+            "line_hint": 9
+          },
+          "prompt": "Soft chilly dawn light filtering through thin curtains in a quiet antique-shop attic room, ordinary thin tired 39-year-old man sitting upright on the bed edge deep in troubled memory beside a ticking mantel clock, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch15_02",
+          "file": "ch15_02.png",
+          "beat": "Single dark chocolate square held gently on bare wood",
+          "characters": [],
+          "marker": {
+            "placement": "after",
+            "anchor": "One day a chocolate ration was issued. There had been no such issue for",
+            "line_hint": 31
+          },
+          "prompt": "Bleak nostalgic macro still-life on a weathered dark wooden table, single tiny rough square of dark ration chocolate catching pale grey window light beside a dented tin cup, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch15_03",
+          "file": "ch15_03.png",
+          "beat": "Silhouettes framed calmly against the afternoon window",
+          "characters": [
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "He thought for a little while. 'Has it ever occurred to you,' he said,",
+            "line_hint": 53
+          },
+          "prompt": "Two quiet figures seated side-by-side in soft amber window light inside the dusty upstairs sanctuary above the antique shop, distant rooftops hazy behind glass panes, fragile doomed tenderness, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 16,
+      "title": "Part II, Chapter 8",
+      "source_file": "21-chapter-8.md",
+      "images": [
+        {
+          "id": "ch16_01",
+          "file": "ch16_01.png",
+          "beat": "Stepping into the plush silent Inner Party apartment",
+          "characters": [
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 8",
+            "line_hint": 9
+          },
+          "prompt": "Luxurious hushed high-ceilinged sitting room lined with thick dark blue carpet, creamy paneled walls, and soft warm indirect lamps, ordinary thin tired 39-year-old man and slender dark-haired woman standing awestruck near the carved doorway, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch16_02",
+          "file": "ch16_02.png",
+          "beat": "Tense whispered oath before the calm spectacled figure",
+          "characters": [
+            "obrien",
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'You are prepared to commit murder?'",
+            "line_hint": 69
+          },
+          "prompt": "Moody warmly lit luxury study, imposing burly man in crisp black overalls and spectacles leaning forward thoughtfully behind a heavy wooden table facing a ordinary thin 39-year-old man and defiant dark-haired woman seated side by side, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch16_03",
+          "file": "ch16_03.png",
+          "beat": "Raising stemmed glasses of dark ruby wine in toast",
+          "characters": [
+            "obrien",
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "He filled the glasses and raised his own glass by the stem.",
+            "line_hint": 129
+          },
+          "prompt": "Dramatic close-up on three stemmed crystal glasses filled with rich dark ruby wine raised solemnly beneath warm amber lamplight against dark paneled walls, solemn fateful stillness, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 17,
+      "title": "Part II, Chapter 9",
+      "source_file": "22-chapter-9.md",
+      "images": [
+        {
+          "id": "ch17_01",
+          "file": "ch17_01.png",
+          "beat": "Heavy black clothbound forbidden book resting on a bed",
+          "characters": [],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 9",
+            "line_hint": 9
+          },
+          "prompt": "Dramatic moody close-up inside a dim quiet attic room, thick worn black clothbound book with crumbling cream pages resting softly on patched faded bedsheets under weak afternoon window light, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch17_02",
+          "file": "ch17_02.png",
+          "beat": "Reading the forbidden volume by soft fading daylight",
+          "characters": [
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'We must read it,' he said. 'You too. All members of the Brotherhood have",
+            "line_hint": 88
+          },
+          "prompt": "Quiet attic room above the antique shop, ordinary thin tired 39-year-old man hunched intently reading aloud from a thick open black book beside a window as a slender dark-haired woman listens in the fading amber light, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch17_03",
+          "file": "ch17_03.png",
+          "beat": "Heavy glass paperweight resting on the sunny windowsill",
+          "characters": [],
+          "marker": {
+            "placement": "after",
+            "anchor": "Here we reach the central secret. As we have seen. the mystique of the",
+            "line_hint": 141
+          },
+          "prompt": "Serene still-life right before tragedy, smooth luminous coral paperweight resting peacefully on a dusty wooden windowsill framed by soft evening breeze and pale twilight rooftops, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch17_04",
+          "file": "ch17_04.png",
+          "beat": "Shattered coral paperweight glittering on dark floorboards",
+          "characters": [
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'We can get some from old Charrington, I expect.'",
+            "line_hint": 168
+          },
+          "prompt": "Dramatic shocking low-angle shot on scarred dark wooden floorboards, a shattered dome of clear glass and tiny gleaming pink coral fragments scattered sharply beneath stark sudden beam of cold flashlight, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch17_05",
+          "file": "ch17_05.png",
+          "beat": "Steel-faced guards emerging at the broken attic doorway",
+          "characters": [
+            "charrington",
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'We are the dead,' he said.",
+            "line_hint": 195
+          },
+          "prompt": "High-tension thriller frame inside a shadowed antique-shop attic bedroom, an old framed picture smashed face-down on the wall revealing a dark rectangular metallic glass telescreen hidden in the plaster cavity behind it, while an older white-haired man in spectacles and a dark overcoat stands coldly in the open attic doorway behind, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 18,
+      "title": "Part III, Chapter 1",
+      "source_file": "24-chapter-1.md",
+      "images": [
+        {
+          "id": "ch18_01",
+          "file": "ch18_01.png",
+          "beat": "Stark bright white windowless holding cell",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 1",
+            "line_hint": 9
+          },
+          "prompt": "Oppressive gleaming white-tiled windowless detention cell flooded by merciless buzzing overhead glare, ordinary thin tired 39-year-old man with short neat brown hair seated rigidly on a narrow metal bench staring straight ahead in tense silence, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch18_02",
+          "file": "ch18_02.png",
+          "beat": "Broken gaunt poet sitting quietly across the cell bench",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "The expression on his face changed. The annoyance passed out of it and for",
+            "line_hint": 69
+          },
+          "prompt": "Cold white fluorescent lighting across pale institutional tile walls, weary thin man slumped silently beside a narrow metal bunk in stark desaturated silence, deep psychological dread, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch18_03",
+          "file": "ch18_03.png",
+          "beat": "Towering dark-suited guard silhouetted in the steel doorway",
+          "characters": [],
+          "marker": {
+            "placement": "after",
+            "anchor": "'Bumstead!' roared the voice. '2713 Bumstead J.! Let fall that piece of bread!'",
+            "line_hint": 129
+          },
+          "prompt": "Chilling low-angle perspective inside a bright sterile white holding cell, heavy black-clad authoritarian silhouette framed starkly inside an open riveted steel doorway under blinding corridor light, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 19,
+      "title": "Part III, Chapter 2",
+      "source_file": "25-chapter-2.md",
+      "images": [
+        {
+          "id": "ch19_01",
+          "file": "ch19_01.png",
+          "beat": "Long white interrogation corridor beneath cold bulbs",
+          "characters": [
+            "obrien",
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 2",
+            "line_hint": 9
+          },
+          "prompt": "Endless sterile white concrete corridor inside a massive subterranean ministry, imposing burly man in crisp black overalls walking silently beside a gaunt frail prisoner under blinding symmetrical ceiling lights, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch19_02",
+          "file": "ch19_02.png",
+          "beat": "Four fingers held steadily upward under stark overhead light",
+          "characters": [
+            "obrien",
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'Do you remember,' he went on, 'writing in your diary, \"Freedom is the freedom",
+            "line_hint": 115
+          },
+          "prompt": "Dramatic chiaroscuro interrogation frame inside a stark white-tiled room, burly spectacled man in his late 40s wearing crisp black overalls raising one hand calmly showing strictly four extended fingers with his thumb folded tightly against his palm beneath a blinding downward cone of overhead light, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch19_03",
+          "file": "ch19_03.png",
+          "beat": "Cold metallic dial control panel in institutional shadow",
+          "characters": [],
+          "marker": {
+            "placement": "after",
+            "anchor": "'How many fingers am I holding up, Winston?'",
+            "line_hint": 181
+          },
+          "prompt": "Minimalist chilling close-up of a heavy vintage brushed-steel electrical dial control console with bakelite knobs mounted beside a grey tiled wall, bleak clinical dystopian realism, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch19_04",
+          "file": "ch19_04.png",
+          "beat": "Heavy matte steel apparatus silhouetted behind a chair",
+          "characters": [
+            "obrien",
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "He paused and signed to the man in the white coat. Winston was aware",
+            "line_hint": 223
+          },
+          "prompt": "Stark ominous wide shot inside a white-tiled laboratory chamber, imposing heavy dark metal chair anchored beneath cold sterile overhead lamps as two calm clinical figures stand in long shadows, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 20,
+      "title": "Part III, Chapter 3",
+      "source_file": "26-chapter-3.md",
+      "images": [
+        {
+          "id": "ch20_01",
+          "file": "ch20_01.png",
+          "beat": "Exhausted gaunt prisoner resting head on cold knees",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 3",
+            "line_hint": 9
+          },
+          "prompt": "Bleak high-contrast shot inside a stark white tiled interrogation room, exhausted thin 39-year-old man hunched quietly on a narrow steel bench wrapped in stark shadows beneath merciless overhead light, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch20_02",
+          "file": "ch20_02.png",
+          "beat": "Calm imposing interrogator looming over a quiet table",
+          "characters": [
+            "obrien",
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'What are the stars?' said O'Brien indifferently. 'They are bits of fire a few",
+            "line_hint": 67
+          },
+          "prompt": "Cold symmetrical interrogation table framed against bare white tiles, large imposing man in black overalls and spectacles leaning forward serenely speaking to a weary pale 39-year-old man staring vacantly downward, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch20_03",
+          "file": "ch20_03.png",
+          "beat": "Pale hollow reflection inside a cracked steel wall mirror",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "'If you are a man, Winston, you are the last man. Your kind is",
+            "line_hint": 125
+          },
+          "prompt": "Haunting stark close-up inside a damp institutional washroom, hollow-eyed reflection of a weary thin 39-year-old man appearing dimly in tarnished brushed steel glass under harsh pale light, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 21,
+      "title": "Part III, Chapter 4",
+      "source_file": "27-chapter-4.md",
+      "images": [
+        {
+          "id": "ch21_01",
+          "file": "ch21_01.png",
+          "beat": "Clean pale grey recovery room with narrow iron cot",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 4",
+            "line_hint": 9
+          },
+          "prompt": "Quiet eerie whitewashed recovery cell bathed in flat cool light, narrow tidy metal bed with crisp white sheets and a single plain wooden chair, eerie calm after storm, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch21_02",
+          "file": "ch21_02.png",
+          "beat": "Chalk words traced carefully onto a dark slate board",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "GOD IS POWER",
+            "line_hint": 35
+          },
+          "prompt": "Moody minimalist close-up in flat institutional light, thin weathered hand holding a stub of white chalk resting against a dusty dark slate board covered in faint erased geometric marks, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch21_03",
+          "file": "ch21_03.png",
+          "beat": "Solitary figure walking down a vast echoing white hall",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "One day they would decide to shoot him. You could not tell when it",
+            "line_hint": 61
+          },
+          "prompt": "Wide lonely perspective down an immense spotless white-tiled corridor fading into pale mist, tiny solitary bent silhouette in clean grey clothes receding quietly toward distant double doors, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 22,
+      "title": "Part III, Chapter 5",
+      "source_file": "28-chapter-5.md",
+      "images": [
+        {
+          "id": "ch22_01",
+          "file": "ch22_01.png",
+          "beat": "Stark austere concrete chamber of Room 101",
+          "characters": [
+            "obrien",
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 5",
+            "line_hint": 9
+          },
+          "prompt": "Chilling ultra-minimalist brutalist chamber with blank matte concrete walls, single narrow wooden chair bolted to the floor under a harsh lonely overhead spotlight, imposing black-clad figure standing beside a covered metal table, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch22_02",
+          "file": "ch22_02.png",
+          "beat": "Ominous shadowed wire mesh cage resting on cold steel",
+          "characters": [],
+          "marker": {
+            "placement": "after",
+            "anchor": "There was an outburst of squeals from the cage. It seemed to reach Winston",
+            "line_hint": 45
+          },
+          "prompt": "Suspenseful psychological close-up on a cold grey steel table, an oblong heavy rusted wire-mesh cage casting sharp dramatic crosshatched shadows across blank white concrete wall, pure understated dread, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    },
+    {
+      "chapter": 23,
+      "title": "Part III, Chapter 6",
+      "source_file": "29-chapter-6.md",
+      "images": [
+        {
+          "id": "ch23_01",
+          "file": "ch23_01.png",
+          "beat": "Lonely man at a Chestnut Tree Cafe terrace table",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "## Chapter 6",
+            "line_hint": 9
+          },
+          "prompt": "Bleak windy autumn afternoon outside a shabby London cafe terrace, ordinary thin tired 39-year-old man in a worn faded coat sitting alone at a round metal table beside a dusty glass of clear gin beneath fluttering yellow chestnut leaves, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch23_02",
+          "file": "ch23_02.png",
+          "beat": "Two broken figures passing quietly beneath grey trees",
+          "characters": [
+            "winston",
+            "julia"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "He did not attempt to kiss her, nor did they speak. As they walked",
+            "line_hint": 39
+          },
+          "prompt": "Melancholic windswept London park avenue lined with bare wet chestnut trees under leaden sky, ordinary thin tired 39-year-old man and stiffer weary dark-haired woman walking briefly across pale grass without touching, utter emotional silence, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        },
+        {
+          "id": "ch23_03",
+          "file": "ch23_03.png",
+          "beat": "Dusty chessboard and solitary gin glass beneath a watching screen",
+          "characters": [
+            "winston"
+          ],
+          "marker": {
+            "placement": "after",
+            "anchor": "I sold you and you sold me----'",
+            "line_hint": 68
+          },
+          "prompt": "Haunting finale frame inside a dim empty cafe, weary thin 39-year-old man seated beside a silent dusty wooden chessboard and gin glass gazing upward with quiet hollow tears toward the softly glowing wall portrait of a mustachioed face, cinematic film still, bleak retro-futuristic brutalist dystopia, desaturated slate grey and muted sepia tones, harsh overcast or tungsten practical lighting, shallow depth of field, 35mm film grain, realistic textures"
+        }
+      ]
+    }
+  ]
+}

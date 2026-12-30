@@ -1,0 +1,350 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 nazDridoy
+# SPDX-License-Identifier: MIT
+"""
+prompts2img
+================================
+Generates images from a Step 1 prompts.json manifest using KoboldCpp's
+built-in Stable Diffusion API (customizable base URL and model presets).
+
+Run  ./prompts2img --help  for full usage.
+"""
+import argparse
+import base64
+import html
+import json
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+VERSION = "1.0.0"
+
+PRESETS: Dict[str, Dict[str, float]] = {
+    "z-image-turbo": {"steps": 8, "cfg_scale": 1.0},
+    "flux-klein": {"steps": 4, "cfg_scale": 1.0},
+    "sdxl": {"steps": 25, "cfg_scale": 6.0},
+    "sd15": {"steps": 24, "cfg_scale": 7.0},
+}
+
+
+def get_json(url: str, timeout: int = 15) -> Optional[dict]:
+    try:
+        req = urllib.request.Request(url, method="GET")
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return None
+
+
+def post_json(url: str, payload: dict, timeout: int = 300) -> dict:
+    data = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=data,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def detect_active_model(base_url: str) -> Optional[str]:
+    base = base_url.rstrip("/")
+    opts = get_json(f"{base}/sdapi/v1/options")
+    if isinstance(opts, dict) and opts.get("sd_model_checkpoint"):
+        return str(opts["sd_model_checkpoint"])
+    models = get_json(f"{base}/sdapi/v1/sd-models")
+    if isinstance(models, list) and models and isinstance(models[0], dict):
+        return str(models[0].get("model_name") or models[0].get("title") or "")
+    return None
+
+
+def save_first_image(result: dict, out_path: Path) -> None:
+    images = result.get("images") or []
+    if not images:
+        raise RuntimeError(f"API returned no images for {out_path.name}")
+    b64 = images[0].split(",", 1)[-1]
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_bytes(base64.b64decode(b64))
+
+
+def write_gallery(manifest: dict, out_dir: Path) -> Path:
+    """Write a lightweight HTML contact sheet inside out_dir for fast visual audit."""
+    cards: List[str] = []
+    for ch in manifest.get("chapters", []):
+        ch_num = int(ch.get("chapter", 0))
+        ch_title = html.escape(str(ch.get("title", f"Chapter {ch_num}")))
+        for img in ch.get("images", []):
+            item_id = html.escape(str(img.get("id", "")))
+            file_name = img.get("file") or f"{img.get('id', '')}.png"
+            exists = (out_dir / file_name).is_file()
+            beat = html.escape(str(img.get("beat", "")))
+            prompt = html.escape(str(img.get("prompt", "")))
+            media = (
+                f'<img src="{html.escape(file_name, quote=True)}" alt="{beat}" loading="lazy">'
+                if exists
+                else '<div class="missing">Not rendered yet</div>'
+            )
+            cards.append(
+                f'<article class="card">'
+                f'{media}'
+                f'<div class="meta"><strong>{item_id}</strong> &middot; {ch_title}</div>'
+                f'<div class="beat">{beat}</div>'
+                f'<details><summary>Prompt</summary><p>{prompt}</p></details>'
+                f'</article>'
+            )
+    doc = (
+        "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
+        "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+        "<title>Illustration Audit Gallery</title>"
+        "<style>"
+        "body{margin:0;padding:24px;background:#141416;color:#e8e6e3;font:14px/1.45 system-ui,sans-serif;}"
+        "h1{margin:0 0 18px;font-size:20px;}"
+        ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;}"
+        ".card{background:#1c1c20;border:1px solid #2c2c33;border-radius:10px;overflow:hidden;padding-bottom:10px;}"
+        ".card img{width:100%;height:auto;display:block;background:#0f0f12;}"
+        ".missing{height:180px;display:flex;align-items:center;justify-content:center;color:#777;background:#111114;}"
+        ".meta,.beat,details{padding:6px 12px 0;}"
+        ".meta{color:#d4a373;font-size:12.5px;}"
+        ".beat{color:#e8e6e3;font-size:13.5px;}"
+        "details summary{cursor:pointer;color:#9a9894;font-size:12px;}"
+        "details p{color:#b8b6b2;font-size:12px;margin:6px 0 4px;}"
+        "</style></head><body>"
+        f"<h1>Illustration Audit Gallery ({len(cards)} slots)</h1>"
+        f"<div class='grid'>{''.join(cards)}</div>"
+        "</body></html>"
+    )
+    out_dir.mkdir(parents=True, exist_ok=True)
+    gallery_path = out_dir / "gallery.html"
+    gallery_path.write_text(doc, encoding="utf-8")
+    return gallery_path
+
+
+def collect_jobs(
+    manifest: dict,
+    chapter_filter: Optional[set],
+    id_filter: Optional[set],
+) -> List[Tuple[int, dict]]:
+    jobs: List[Tuple[int, dict]] = []
+    for ch in manifest.get("chapters", []):
+        ch_num = int(ch.get("chapter", 0))
+        if chapter_filter and ch_num not in chapter_filter:
+            continue
+        for img in ch.get("images", []):
+            if id_filter and img.get("id") not in id_filter:
+                continue
+            jobs.append((ch_num, img))
+    return jobs
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Generate chapter images from a prompts.json manifest via KoboldCpp API.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "examples:\n"
+            "  %(prog)s prompts.json --dry-run\n"
+            "  %(prog)s prompts.json --chapter 1 --preset z-image-turbo\n"
+            "  %(prog)s prompts.json --id ch01_02 --steps 8 --cfg-scale 1.0\n"
+            "  %(prog)s prompts.json --base-url https://xxxx.trycloudflare.com --skip-existing"
+        ),
+    )
+    parser.add_argument(
+        "manifest",
+        type=Path,
+        help="Path to Step 1 prompts.json manifest",
+    )
+    parser.add_argument(
+        "--base-url",
+        default="http://127.0.0.1:5001",
+        help="KoboldCpp base URL (default: %(default)s)",
+    )
+    parser.add_argument(
+        "-o", "--output-dir",
+        type=Path,
+        default=None,
+        help="Output image directory (default: manifest images_dir or <book_dir>/images)",
+    )
+    parser.add_argument(
+        "--chapter",
+        type=int,
+        nargs="+",
+        help="Generate only the specified chapter number(s)",
+    )
+    parser.add_argument(
+        "--id",
+        dest="ids",
+        nargs="+",
+        help="Generate only the specified image ID(s) (e.g. ch01_02 ch03_01)",
+    )
+    parser.add_argument(
+        "--preset",
+        choices=tuple(PRESETS.keys()),
+        default=None,
+        help="Model parameter preset (sets default steps and cfg_scale)",
+    )
+    parser.add_argument("--steps", type=int, default=None, help="Override sampling steps")
+    parser.add_argument("--cfg-scale", type=float, default=None, help="Override CFG scale")
+    parser.add_argument("--width", type=int, default=None, help="Override image width")
+    parser.add_argument("--height", type=int, default=None, help="Override image height")
+    parser.add_argument("--seed", type=int, default=None, help="Override seed (-1 for random)")
+    parser.add_argument("--sampler", default=None, help="Optional sampler_name override")
+    parser.add_argument("--negative-prompt", default=None, help="Override manifest negative_prompt")
+    parser.add_argument("--timeout", type=int, default=300, help="HTTP timeout per image in seconds (default: %(default)s)")
+    parser.add_argument(
+        "--skip-existing",
+        action="store_true",
+        help="Skip images whose output file already exists",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print planned requests without calling the API",
+    )
+    parser.add_argument(
+        "--no-gallery",
+        action="store_true",
+        help="Skip writing gallery.html contact sheet into the output directory",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {VERSION}",
+    )
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    manifest_path = args.manifest.expanduser().resolve()
+    if not manifest_path.is_file():
+        print(f"Error: Manifest not found: {manifest_path}", file=sys.stderr)
+        return 1
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest_base = manifest_path.parent
+
+    if args.output_dir is not None:
+        out_dir = args.output_dir.expanduser().resolve()
+    elif manifest.get("images_dir"):
+        out_dir = (manifest_base / manifest["images_dir"]).resolve()
+    elif manifest.get("book_dir"):
+        out_dir = (manifest_base / manifest["book_dir"] / "images").resolve()
+    else:
+        out_dir = (manifest_base / "images").resolve()
+
+    defaults = manifest.get("defaults", {})
+    preset_vals = PRESETS.get(args.preset, {}) if args.preset else {}
+
+    def pick(cli_val, item_dict, key, fallback):
+        if cli_val is not None:
+            return cli_val
+        if key in item_dict and item_dict[key] is not None:
+            return item_dict[key]
+        if key in preset_vals:
+            return preset_vals[key]
+        if key in defaults and defaults[key] is not None:
+            return defaults[key]
+        return fallback
+
+    chapter_filter = set(args.chapter) if args.chapter else None
+    id_filter = set(args.ids) if args.ids else None
+    jobs = collect_jobs(manifest, chapter_filter, id_filter)
+
+    if not jobs:
+        print("No matching images found in manifest.", file=sys.stderr)
+        return 1
+
+    base_url = args.base_url.rstrip("/")
+    endpoint = f"{base_url}/sdapi/v1/txt2img"
+    neg_default = args.negative_prompt if args.negative_prompt is not None else manifest.get("negative_prompt", "")
+
+    print(f"Manifest : {manifest_path}")
+    print(f"Output   : {out_dir}")
+    print(f"Server   : {base_url}")
+    if not args.dry_run:
+        active_model = detect_active_model(base_url)
+        if active_model:
+            print(f"Model    : {active_model}")
+    else:
+        print("Mode     : dry-run")
+    print(f"Queue    : {len(jobs)} image(s)")
+    print("-" * 56, flush=True)
+
+    done = 0
+    skipped = 0
+    t0 = time.monotonic()
+
+    for ch_num, item in jobs:
+        item_id = item.get("id", "unknown")
+        file_name = item.get("file") or f"{item_id}.png"
+        out_path = out_dir / file_name
+        prompt = item.get("prompt", "").strip()
+
+        if args.skip_existing and out_path.exists():
+            print(f"[SKIP] {item_id} -> {out_path.name} (exists)", flush=True)
+            skipped += 1
+            continue
+        if not prompt:
+            print(f"[SKIP] {item_id} -> empty prompt", flush=True)
+            skipped += 1
+            continue
+
+        width = int(pick(args.width, item, "width", 768))
+        height = int(pick(args.height, item, "height", 480))
+        steps = int(pick(args.steps, item, "steps", 8))
+        cfg_scale = float(pick(args.cfg_scale, item, "cfg_scale", 1.0))
+        seed = int(pick(args.seed, item, "seed", -1))
+
+        payload = {
+            "prompt": prompt,
+            "negative_prompt": item.get("negative_prompt", neg_default),
+            "width": width,
+            "height": height,
+            "steps": steps,
+            "cfg_scale": cfg_scale,
+            "seed": seed,
+        }
+        if args.sampler or item.get("sampler"):
+            payload["sampler_name"] = args.sampler or item["sampler"]
+
+        if args.dry_run:
+            print(
+                f"[DRY]  ch{ch_num:02d} {item_id} -> {out_path.name} "
+                f"({width}x{height}, steps={steps}, cfg={cfg_scale})",
+                flush=True,
+            )
+            done += 1
+            continue
+
+        img_t0 = time.monotonic()
+        print(f"[GEN]  ch{ch_num:02d} {item_id} -> {out_path.name} ({width}x{height}, steps={steps}, cfg={cfg_scale})", flush=True)
+        try:
+            result = post_json(endpoint, payload, timeout=args.timeout)
+            save_first_image(result, out_path)
+            elapsed = time.monotonic() - img_t0
+            print(f"[OK]   {item_id} saved in {elapsed:.1f}s", flush=True)
+            done += 1
+            if not args.no_gallery:
+                write_gallery(manifest, out_dir)
+        except urllib.error.URLError as exc:
+            print(f"[ERR]  Failed to reach KoboldCpp at {base_url}: {exc}", file=sys.stderr)
+            return 2
+        except Exception as exc:
+            print(f"[ERR]  {item_id}: {exc}", file=sys.stderr)
+            return 1
+
+    total_s = time.monotonic() - t0
+    print("-" * 56)
+    print(f"Done. Generated: {done}, Skipped: {skipped}, Elapsed: {total_s:.1f}s")
+    if not args.dry_run and not args.no_gallery:
+        gallery_path = write_gallery(manifest, out_dir)
+        print(f"Gallery  : {gallery_path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

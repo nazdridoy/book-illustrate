@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# User book data (keep empty folder placeholders tracked)
+/book/*
+!/book/.gitkeep
+!/book/images/
+/book/images/*
+!/book/images/.gitkeep
+
+/prompts.json
+/characters.json

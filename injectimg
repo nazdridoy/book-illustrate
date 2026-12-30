@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 nazDridoy
+# SPDX-License-Identifier: MIT
+"""
+injectimg
+================================
+Injects generated image links into chapter Markdown files using the
+preserved markers stored in a Step 1 prompts.json manifest.
+
+Run  ./injectimg --help  for full usage.
+"""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+VERSION = "1.0.0"
+
+
+def find_marker_line(lines: List[str], anchor: str, line_hint: Optional[int]) -> Tuple[Optional[int], str]:
+    """Return (0-based line index, method) matching anchor verbatim, else line_hint."""
+    if anchor:
+        needle = anchor.strip()
+        matches = [i for i, line in enumerate(lines) if needle in line]
+        if matches:
+            if len(matches) == 1:
+                return matches[0], "anchor"
+            # If multiple matches, pick the one closest to line_hint
+            if line_hint is not None:
+                best = min(matches, key=lambda idx: abs((idx + 1) - line_hint))
+                return best, "anchor+hint"
+            return matches[0], "anchor(first)"
+    if line_hint is not None and 1 <= line_hint <= len(lines):
+        return line_hint - 1, "line_hint"
+    return None, "missing"
+
+
+def compute_insert_index(lines: List[str], match_idx: int, placement: str) -> int:
+    if placement == "before":
+        return match_idx
+    # placement == "after": skip past the current line so we insert cleanly after it
+    idx = match_idx + 1
+    while idx < len(lines) and lines[idx].strip() == "":
+        idx += 1
+    return idx
+
+
+def remove_manifest_links(text: str, file_names: List[str]) -> Tuple[str, int]:
+    removed = 0
+    for name in file_names:
+        pattern = re.compile(
+            r"\n?!\[[^\]]*\]\([^)]*" + re.escape(name) + r"\)\n?",
+            re.MULTILINE,
+        )
+        text, count = pattern.subn("\n", text)
+        removed += count
+    text = re.sub(r"\n{4,}", "\n\n\n", text)
+    return text, removed
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Inject generated image links into chapter Markdown files using manifest markers.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "examples:\n"
+            "  %(prog)s prompts.json --dry-run\n"
+            "  %(prog)s prompts.json\n"
+            "  %(prog)s prompts.json --chapter 1 2\n"
+            "  %(prog)s prompts.json --remove --dry-run"
+        ),
+    )
+    parser.add_argument(
+        "manifest",
+        type=Path,
+        help="Path to Step 1 prompts.json manifest",
+    )
+    parser.add_argument(
+        "--book-dir",
+        type=Path,
+        default=None,
+        help="Override Markdown book directory (default: manifest book_dir)",
+    )
+    parser.add_argument(
+        "--images-dir",
+        type=Path,
+        default=None,
+        help="Override images directory for existence check (default: manifest images_dir)",
+    )
+    parser.add_argument(
+        "--rel-prefix",
+        default="images",
+        help="Relative link prefix written into Markdown (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--chapter",
+        type=int,
+        nargs="+",
+        help="Process only the specified chapter number(s)",
+    )
+    parser.add_argument(
+        "--allow-missing",
+        action="store_true",
+        help="Insert links even if the PNG file does not exist yet",
+    )
+    parser.add_argument(
+        "--remove",
+        action="store_true",
+        help="Remove image links listed in the manifest from chapter files",
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Validate that all manifest marker anchors match their chapter files (no edits; exits 1 if any fail)",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Preview changes without modifying any Markdown files",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {VERSION}",
+    )
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    manifest_path = args.manifest.expanduser().resolve()
+    if not manifest_path.is_file():
+        print(f"Error: Manifest not found: {manifest_path}", file=sys.stderr)
+        return 1
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest_base = manifest_path.parent
+
+    if args.book_dir is not None:
+        book_dir = args.book_dir.expanduser().resolve()
+    elif manifest.get("book_dir"):
+        book_dir = (manifest_base / manifest["book_dir"]).resolve()
+    else:
+        book_dir = manifest_base
+
+    if args.images_dir is not None:
+        images_dir = args.images_dir.expanduser().resolve()
+    elif manifest.get("images_dir"):
+        images_dir = (manifest_base / manifest["images_dir"]).resolve()
+    else:
+        images_dir = book_dir / "images"
+
+    chapter_filter = set(args.chapter) if args.chapter else None
+    rel_prefix = args.rel_prefix.rstrip("/")
+
+    total_inserted = 0
+    total_skipped = 0
+    total_missing_img = 0
+    total_missing_marker = 0
+    total_removed = 0
+
+    for ch in manifest.get("chapters", []):
+        ch_num = int(ch.get("chapter", 0))
+        if chapter_filter and ch_num not in chapter_filter:
+            continue
+
+        src_file = ch.get("source_file", "")
+        md_path = (book_dir / src_file).resolve()
+        if not md_path.is_file():
+            print(f"[ERR]  ch{ch_num:02d}: missing chapter file {md_path}", file=sys.stderr)
+            continue
+
+        original_text = md_path.read_text(encoding="utf-8")
+        images = ch.get("images", [])
+
+        if args.remove:
+            file_names = [img.get("file") or f"{img.get('id', '')}.png" for img in images]
+            new_text, removed = remove_manifest_links(original_text, file_names)
+            total_removed += removed
+            if removed:
+                print(f"[REM]  ch{ch_num:02d} ({md_path.name}): {removed} link(s)")
+                if not args.dry_run:
+                    md_path.write_text(new_text, encoding="utf-8")
+            continue
+
+        lines = original_text.splitlines()
+        insertions: List[Tuple[int, str, str, str]] = []
+
+        for img in images:
+            item_id = img.get("id", "unknown")
+            file_name = img.get("file") or f"{item_id}.png"
+            img_path = images_dir / file_name
+
+            if args.check:
+                marker: Dict[str, object] = img.get("marker") or {}
+                anchor = str(marker.get("anchor") or "")
+                line_hint = marker.get("line_hint")
+                hint_int = int(line_hint) if isinstance(line_hint, int) else None
+                match_idx, method = find_marker_line(lines, anchor, hint_int)
+                if match_idx is None:
+                    print(f"[FAIL] ch{ch_num:02d} {item_id}: marker not found in {md_path.name} (anchor={anchor!r})")
+                    total_missing_marker += 1
+                else:
+                    print(f"[OK]   ch{ch_num:02d} {item_id}: {method} L{match_idx + 1} in {md_path.name}")
+                    total_inserted += 1
+                continue
+
+            if file_name in original_text:
+                print(f"[SKIP] ch{ch_num:02d} {item_id}: already linked in {md_path.name}")
+                total_skipped += 1
+                continue
+
+            if not img_path.is_file() and not args.allow_missing:
+                print(f"[MISS] ch{ch_num:02d} {item_id}: image not found at {img_path}")
+                total_missing_img += 1
+                continue
+
+            marker: Dict[str, object] = img.get("marker") or {}
+            anchor = str(marker.get("anchor") or "")
+            placement = str(marker.get("placement") or "after").lower()
+            line_hint = marker.get("line_hint")
+            hint_int = int(line_hint) if isinstance(line_hint, int) else None
+
+            match_idx, method = find_marker_line(lines, anchor, hint_int)
+            if match_idx is None:
+                print(f"[WARN] ch{ch_num:02d} {item_id}: marker not found in {md_path.name} (anchor={anchor!r})")
+                total_missing_marker += 1
+                continue
+
+            ins_idx = compute_insert_index(lines, match_idx, placement)
+            alt = str(img.get("beat") or item_id).replace("[", "").replace("]", "")
+            link_path = f"{rel_prefix}/{file_name}" if rel_prefix else file_name
+            block = f"\n![{alt}]({link_path})\n"
+            insertions.append((ins_idx, block, item_id, f"{method} L{match_idx + 1} ({placement})"))
+
+        # Insert bottom-to-top so earlier line indices remain valid
+        for ins_idx, block, item_id, info in sorted(insertions, key=lambda x: x[0], reverse=True):
+            tag = "DRY" if args.dry_run else "ADD"
+            print(f"[{tag}]  ch{ch_num:02d} {item_id} -> {md_path.name} via {info}")
+            lines.insert(ins_idx, block)
+            total_inserted += 1
+
+        if insertions and not args.dry_run and not args.check:
+            new_text = "\n".join(lines)
+            new_text = re.sub(r"\n{4,}", "\n\n\n", new_text).rstrip() + "\n"
+            md_path.write_text(new_text, encoding="utf-8")
+
+    print("-" * 56)
+    if args.check:
+        print(f"Check complete. Valid markers: {total_inserted}, Missing markers: {total_missing_marker}")
+        return 1 if total_missing_marker else 0
+    if args.remove:
+        print(f"Done. Removed: {total_removed}" + (" (dry-run)" if args.dry_run else ""))
+    else:
+        print(
+            f"Done. Inserted: {total_inserted}, Skipped: {total_skipped}, "
+            f"Missing images: {total_missing_img}, Missing markers: {total_missing_marker}"
+            + (" (dry-run)" if args.dry_run else "")
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
